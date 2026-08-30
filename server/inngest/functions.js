@@ -6,11 +6,14 @@ export const executeWorkflow = inngest.createFunction(
     triggers: [{ event: "workflow/execute" }],
   },
   async ({ event, step }) => {
-    return await step.run("start-workflow", async () => {
-      return {
-        status: "started",
-        workflow: event.data,
-      }
+    const aiResponse = await step.run("ask-ai", async () => {
+      return `Decision: Yes, learning Python first is recommended before starting AI development. Python is widely used for AI, machine learning, data science, and automation.`
     })
+
+    return {
+      status: "completed",
+      input: event.data,
+      aiResponse,
+    }
   },
 )
